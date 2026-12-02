@@ -1,0 +1,462 @@
+<!doctype html>
+<!-- Pebble demo: the app shell and every component in plain HTML + CSS. Open this file in a browser (no server, no build).
+     Resize below 1024px to see the phone layout (bottom tab bar). -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pebble – components</title>
+  <!-- Fonts are optional (system fallbacks are built in). Apps should self-host them, e.g. @fontsource/nunito. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito+Sans:wght@400;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/css/index.css">
+</head>
+<body class="pb-page">
+<div class="pb-app">
+  <header class="pb-top">
+    <div class="pb-row" style="--pb-gap: var(--pb-s4)">
+      <div class="pb-fill">
+        <div class="pb-host__name pb-truncate">HOME-PC</div>
+        <div class="pb-host__status pb-truncate"><span class="pb-dot" aria-hidden="true"></span>Online · <span class="pb-mono">192.168.1.20</span></div>
+      </div>
+      <div class="pb-hstats" aria-label="System load">
+        <div class="pb-hstat"><span class="pb-hstat__val">23%</span><span class="pb-hstat__cap">CPU</span></div>
+        <div class="pb-hstat"><span class="pb-hstat__val">41%</span><span class="pb-hstat__cap">RAM</span></div>
+        <div class="pb-hstat"><span class="pb-hstat__val">18%</span><span class="pb-hstat__cap">GPU</span></div>
+      </div>
+      <button class="pb-btn pb-btn--icon pb-btn--round" type="button" id="theme" aria-label="Toggle dark mode"><svg data-icon="moon"></svg></button>
+    </div>
+  </header>
+
+  <nav class="pb-nav" aria-label="Sections">
+    <div class="pb-nav__brand">PC Control<small>Local dashboard</small></div>
+    <button class="pb-nav__btn" type="button" data-view="processes" aria-current="page"><svg data-icon="cpu"></svg><span>Processes</span></button>
+    <button class="pb-nav__btn" type="button" data-view="network"><svg data-icon="activity"></svg><span>Network</span></button>
+    <button class="pb-nav__btn" type="button" data-view="screens"><svg data-icon="monitor"></svg><span>Screens</span></button>
+    <button class="pb-nav__btn" type="button" data-view="launch"><svg data-icon="play"></svg><span>Launch</span></button>
+    <button class="pb-nav__btn" type="button" data-view="control"><svg data-icon="mouse"></svg><span>Control</span><span class="pb-nav__badge">2</span></button>
+    <button class="pb-nav__btn pb-nav__btn--desktop" type="button" data-view="components"><svg data-icon="grid"></svg><span>Components</span></button>
+  </nav>
+
+  <main class="pb-main">
+    <!-- ================= Processes ================= -->
+    <section class="pb-view" data-view="processes">
+      <div class="pb-view__head">
+        <h1 class="pb-view__title">Processes</h1>
+        <p class="pb-view__sub">What's running on HOME-PC right now</p>
+      </div>
+      <div class="pb-controls">
+        <div>
+          <label class="pb-label" for="q">Search processes</label>
+          <div class="pb-search"><svg data-icon="search"></svg><input class="pb-input" id="q" type="search" placeholder="e.g. chrome, steam"></div>
+        </div>
+        <div class="pb-ctl-row">
+          <div>
+            <span class="pb-label">Show</span>
+            <div class="pb-seg" role="radiogroup" aria-label="Show">
+              <label><input type="radio" name="filter" checked><span>Apps</span></label>
+              <label><input type="radio" name="filter"><span>Background</span></label>
+              <label><input type="radio" name="filter"><span>All</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="pb-label" for="sort">Sort by</label>
+            <select class="pb-select" id="sort"><option>CPU</option><option>Memory</option><option>Name</option></select>
+          </div>
+        </div>
+      </div>
+      <p class="pb-caption">4 running apps</p>
+      <div class="pb-list">
+        <button class="pb-row-btn" type="button" data-open="sheet">
+          <span class="pb-appicon" style="--h:210">Ch</span>
+          <span class="pb-row-btn__main"><span class="pb-row-btn__name">Google Chrome</span><span class="pb-row-btn__meta">On Center screen</span></span>
+          <span class="pb-row-btn__side" style="width:84px"><span class="pb-row-btn__v">7.4%</span><span class="pb-row-btn__c">2.3 GB</span><span class="pb-meter"><i style="transform:scaleX(.3)"></i></span></span>
+          <svg data-icon="chev" class="pb-chev"></svg>
+        </button>
+        <button class="pb-row-btn" type="button" data-open="sheet">
+          <span class="pb-appicon" style="--h:28">Bl</span>
+          <span class="pb-row-btn__main"><span class="pb-row-btn__name">Blender</span><span class="pb-row-btn__meta">On TV screen</span></span>
+          <span class="pb-row-btn__side" style="width:84px"><span class="pb-row-btn__v">18.2%</span><span class="pb-row-btn__c">1.5 GB</span><span class="pb-meter"><i class="is-hot" style="transform:scaleX(.73)"></i></span></span>
+          <svg data-icon="chev" class="pb-chev"></svg>
+        </button>
+        <button class="pb-row-btn" type="button" data-open="sheet">
+          <span class="pb-appicon" style="--h:205">VS</span>
+          <span class="pb-row-btn__main"><span class="pb-row-btn__name">Visual Studio Code</span><span class="pb-row-btn__meta">On Center screen</span></span>
+          <span class="pb-row-btn__side" style="width:84px"><span class="pb-row-btn__v">2.6%</span><span class="pb-row-btn__c">1.2 GB</span><span class="pb-meter"><i style="transform:scaleX(.1)"></i></span></span>
+          <svg data-icon="chev" class="pb-chev"></svg>
+        </button>
+        <button class="pb-row-btn" type="button" data-open="sheet">
+          <span class="pb-appicon" style="--h:140">Sp</span>
+          <span class="pb-row-btn__main"><span class="pb-row-btn__name">Spotify</span><span class="pb-row-btn__meta">On Left screen</span></span>
+          <span class="pb-row-btn__side" style="width:84px"><span class="pb-row-btn__v">0.9%</span><span class="pb-row-btn__c">380 MB</span><span class="pb-meter"><i style="transform:scaleX(.04)"></i></span></span>
+          <svg data-icon="chev" class="pb-chev"></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= Network ================= -->
+    <section class="pb-view" data-view="network" hidden>
+      <div class="pb-view__head">
+        <h1 class="pb-view__title">Network</h1>
+        <p class="pb-view__sub">Traffic from this PC and devices on your home network</p>
+      </div>
+      <div class="pb-grid pb-stats">
+        <div class="pb-card pb-stat"><span class="pb-stat__cap"><svg data-icon="down"></svg>Download</span><span class="pb-stat__val">21.4<small>MB/s</small></span></div>
+        <div class="pb-card pb-stat"><span class="pb-stat__cap"><svg data-icon="up"></svg>Upload</span><span class="pb-stat__val">7.6<small>MB/s</small></span></div>
+        <div class="pb-card pb-stat"><span class="pb-stat__cap">Connections</span><span class="pb-stat__val">11</span></div>
+        <div class="pb-card pb-stat"><span class="pb-stat__cap">Devices online</span><span class="pb-stat__val">6 / 7</span></div>
+      </div>
+      <div class="pb-card pb-card--pad pb-mt-5">
+        <div class="pb-chart-head">
+          <h2 class="pb-section-title" style="margin:0">Last 80 seconds</h2>
+          <div class="pb-legend" aria-hidden="true"><span><i></i>Download</span><span><i class="is-alt"></i>Upload</span></div>
+        </div>
+        <svg class="pb-chart" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Network throughput chart">
+          <line class="pb-chart__grid" x1="0" y1="20" x2="300" y2="20" vector-effect="non-scaling-stroke"/>
+          <line class="pb-chart__grid" x1="0" y1="40" x2="300" y2="40" vector-effect="non-scaling-stroke"/>
+          <line class="pb-chart__grid" x1="0" y1="60" x2="300" y2="60" vector-effect="non-scaling-stroke"/>
+          <polygon class="pb-chart__area" points="0,80 0,30 40,26 80,34 120,22 160,28 200,18 240,24 300,20 300,80"/>
+          <polyline class="pb-chart__line" points="0,30 40,26 80,34 120,22 160,28 200,18 240,24 300,20" vector-effect="non-scaling-stroke"/>
+          <polyline class="pb-chart__line is-alt" points="0,62 40,58 80,60 120,55 160,57 200,52 240,56 300,54" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <h2 class="pb-section-title">Home network <span class="pb-muted">· 192.168.1.0/24</span></h2>
+      <div class="pb-list">
+        <div class="pb-row-btn"><span class="pb-devicon"><svg data-icon="router"></svg></span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Router</span><span class="pb-row-btn__meta">Gateway · DNS</span></span><span class="pb-row-btn__side"><span class="pb-row-btn__v">192.168.1.1</span><span class="pb-status pb-status--on"><span class="pb-dot"></span>Online</span></span></div>
+        <div class="pb-row-btn"><span class="pb-devicon"><svg data-icon="server"></svg></span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Synology NAS</span><span class="pb-row-btn__meta">File share<span class="pb-badge">LAN</span></span></span><span class="pb-row-btn__side"><span class="pb-row-btn__v">192.168.1.10</span><span class="pb-status pb-status--on"><span class="pb-dot"></span>Online</span></span></div>
+        <div class="pb-row-btn"><span class="pb-devicon"><svg data-icon="printer"></svg></span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Office printer</span><span class="pb-row-btn__meta">Last seen 3 days ago</span></span><span class="pb-row-btn__side"><span class="pb-row-btn__v">192.168.1.60</span><span class="pb-status pb-status--off"><span class="pb-dot pb-dot--off"></span>Offline</span></span></div>
+      </div>
+    </section>
+
+    <!-- ================= Screens ================= -->
+    <section class="pb-view" data-view="screens" hidden>
+      <div class="pb-view__head">
+        <h1 class="pb-view__title">Screens</h1>
+        <p class="pb-view__sub">Tap a window, then pick where it should go</p>
+      </div>
+      <div class="pb-card pb-card--pad">
+        <h2 class="pb-section-title" style="margin:0">Display layout</h2>
+        <div class="pb-layout" style="aspect-ratio: 5560 / 1920">
+          <button class="pb-mon is-target" type="button" style="left:calc(0% + 3px);top:calc(0% + 3px);width:calc(19.4% - 6px);height:calc(100% - 6px)"><b>Left</b><span>Move here</span></button>
+          <button class="pb-mon is-primary is-current" type="button" style="left:calc(19.4% + 3px);top:calc(12.5% + 3px);width:calc(46% - 6px);height:calc(75% - 6px)"><b>Center</b><span>Current</span></button>
+          <button class="pb-mon is-target" type="button" style="left:calc(65.5% + 3px);top:calc(12.5% + 3px);width:calc(34.5% - 6px);height:calc(56.25% - 6px)"><b>TV</b><span>Move here</span></button>
+        </div>
+        <p class="pb-layout__note">Tap a highlighted screen to move Google Chrome there.</p>
+      </div>
+      <div class="pb-screens">
+        <article class="pb-card">
+          <div class="pb-card__head"><div class="pb-fill"><h2 class="pb-card__title">Center</h2><div class="pb-card__meta pb-truncate">LG 27GP850 · primary · <span class="pb-mono">2560×1440</span></div></div><span class="pb-tag pb-tag--accent">2 windows</span></div>
+          <div class="pb-list">
+            <button class="pb-row-btn" type="button" aria-pressed="true"><span class="pb-appicon" style="--h:210">Ch</span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Google Chrome</span><span class="pb-row-btn__meta">YouTube — Google Chrome</span></span><span class="pb-row-btn__act"><svg data-icon="check"></svg>Selected</span></button>
+            <button class="pb-row-btn" type="button"><span class="pb-appicon" style="--h:205">VS</span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Visual Studio Code</span><span class="pb-row-btn__meta">dashboard — Visual Studio Code</span></span><span class="pb-row-btn__act"><svg data-icon="move"></svg>Move</span></button>
+          </div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-card__head"><div class="pb-fill"><h2 class="pb-card__title">TV</h2><div class="pb-card__meta pb-truncate">LG C2 55″ · <span class="pb-mono">3840×2160</span></div></div><span class="pb-tag">0 windows</span></div>
+          <p class="pb-card__empty">No windows on this screen. Move one here or launch a program on it.</p>
+        </article>
+      </div>
+      <div class="pb-movebar">
+        <p class="pb-movebar__title">Move <b>Google Chrome</b> from Center to…</p>
+        <div class="pb-btn-row">
+          <button class="pb-btn pb-btn--primary" type="button"><svg data-icon="move"></svg>Left</button>
+          <button class="pb-btn pb-btn--primary" type="button"><svg data-icon="move"></svg>TV</button>
+          <button class="pb-btn" type="button">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Launch ================= -->
+    <section class="pb-view" data-view="launch" hidden>
+      <div class="pb-view__head">
+        <h1 class="pb-view__title">Launch</h1>
+        <p class="pb-view__sub">Start a program and choose which screen it opens on</p>
+      </div>
+      <div class="pb-search pb-mb-4"><svg data-icon="search"></svg><input class="pb-input" type="search" placeholder="e.g. word, obs, terminal" aria-label="Search programs"></div>
+      <h2 class="pb-section-title">Pinned</h2>
+      <div class="pb-grid pb-tiles">
+        <button class="pb-tile" type="button"><span class="pb-appicon pb-appicon--lg" style="--h:210">Ch</span><span class="pb-tile__name">Chrome</span><span class="pb-tile__state is-run">● Center</span></button>
+        <button class="pb-tile" type="button"><span class="pb-appicon pb-appicon--lg" style="--h:200">St</span><span class="pb-tile__name">Steam</span><span class="pb-tile__state is-run">● TV</span></button>
+        <button class="pb-tile" type="button"><span class="pb-appicon pb-appicon--lg" style="--h:265">OB</span><span class="pb-tile__name">OBS</span><span class="pb-tile__state">Not running</span></button>
+        <button class="pb-tile" type="button"><span class="pb-appicon pb-appicon--lg" style="--h:28">VL</span><span class="pb-tile__name">VLC</span><span class="pb-tile__state">Not running</span></button>
+        <button class="pb-tile" type="button"><span class="pb-appicon pb-appicon--lg" style="--h:190">Te</span><span class="pb-tile__name">Terminal</span><span class="pb-tile__state">Not running</span></button>
+        <button class="pb-tile" type="button"><span class="pb-appicon pb-appicon--lg" style="--h:48">Ex</span><span class="pb-tile__name">Explorer</span><span class="pb-tile__state is-run">● Center</span></button>
+      </div>
+      <h2 class="pb-section-title">Recent</h2>
+      <div class="pb-list">
+        <button class="pb-row-btn" type="button"><span class="pb-appicon" style="--h:32">Bl</span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Blender</span><span class="pb-row-btn__meta">Last opened Yesterday, 21:40</span></span><span class="pb-row-btn__act"><svg data-icon="play"></svg>Launch</span></button>
+        <button class="pb-row-btn" type="button"><span class="pb-appicon" style="--h:18">Fx</span><span class="pb-row-btn__main"><span class="pb-row-btn__name">Firefox</span><span class="pb-row-btn__meta">Last opened Mon, 08:12</span></span><span class="pb-row-btn__act"><svg data-icon="play"></svg>Launch</span></button>
+      </div>
+      <div class="pb-mt-3"><button class="pb-btn pb-btn--ghost pb-btn--block" type="button">Show all 50 programs</button></div>
+    </section>
+
+    <!-- ================= Control ================= -->
+    <section class="pb-view" data-view="control" hidden>
+      <div class="pb-view__head">
+        <h1 class="pb-view__title">Control</h1>
+        <p class="pb-view__sub">Use your phone as HOME-PC's mouse and keyboard</p>
+      </div>
+      <div class="pb-ctrl-status">
+        <span class="pb-live" aria-hidden="true"></span>
+        <div class="pb-fill"><span class="pb-ctrl-status__pos pb-truncate">Center · 1280, 720</span><span class="pb-ctrl-status__last pb-truncate" id="ctrl-last">Connected — ready to control</span></div>
+      </div>
+      <div class="pb-seg pb-ctrl-seg" role="radiogroup" aria-label="Control mode">
+        <label><input type="radio" name="cmode" value="mouse" checked><span>Mouse</span></label>
+        <label><input type="radio" name="cmode" value="keyboard"><span>Keyboard</span></label>
+      </div>
+      <div class="pb-ctrl-grid">
+        <div class="pb-ctrl-panel" id="panel-mouse">
+          <h2 class="pb-section-title">Trackpad</h2>
+          <div class="pb-pad-wrap">
+            <div class="pb-pad" id="pad" role="application" aria-label="Trackpad">
+              <div class="pb-pad__hint"><b>Drag to move</b><span>Tap to click · double-tap to double-click</span><span>Two-finger tap to right-click</span><span>Two-finger drag to scroll</span></div>
+            </div>
+            <div class="pb-scroller" role="application" aria-label="Scroll strip"><svg data-icon="chevup"></svg><span class="pb-scroller__label">Scroll</span><svg data-icon="chevdown"></svg></div>
+          </div>
+          <div class="pb-mbtns">
+            <button class="pb-btn" type="button">Left click</button>
+            <button class="pb-btn pb-btn--warn" type="button" aria-pressed="false" id="hold">Hold</button>
+            <button class="pb-btn" type="button">Right click</button>
+          </div>
+          <div class="pb-card pb-card--pad pb-mt-5">
+            <div class="pb-row"><h2 class="pb-section-title pb-fill" style="margin:0">Pointer position</h2><span class="pb-xs pb-muted pb-nowrap">Tap a screen to jump</span></div>
+            <div class="pb-layout" style="aspect-ratio: 5560 / 1920">
+              <button class="pb-mon" type="button" style="left:calc(0% + 3px);top:calc(0% + 3px);width:calc(19.4% - 6px);height:calc(100% - 6px)"><b>Left</b></button>
+              <button class="pb-mon has-pointer" type="button" style="left:calc(19.4% + 3px);top:calc(12.5% + 3px);width:calc(46% - 6px);height:calc(75% - 6px)"><b>Center</b></button>
+              <button class="pb-mon" type="button" style="left:calc(65.5% + 3px);top:calc(12.5% + 3px);width:calc(34.5% - 6px);height:calc(56.25% - 6px)"><b>TV</b></button>
+              <span class="pb-cursor-dot" style="left:42%;top:50%"></span>
+            </div>
+            <div class="pb-mt-3">
+              <label class="pb-label" for="speed">Pointer speed</label>
+              <div class="pb-range-row"><input class="pb-range" type="range" id="speed" min="1" max="5" value="3"><span class="pb-mono" id="speed-val">3</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pb-ctrl-panel is-off" id="panel-kb">
+          <h2 class="pb-section-title">Keyboard</h2>
+          <div class="pb-ctrl-section">
+            <label class="pb-label" for="kb-text">Type on HOME-PC</label>
+            <div class="pb-input-row"><input class="pb-input" id="kb-text" placeholder="Goes where the cursor is"><button class="pb-btn pb-btn--primary" type="button" disabled>Send</button></div>
+            <label class="pb-check"><input type="checkbox">Send each key as I type</label>
+          </div>
+          <div class="pb-ctrl-section">
+            <p class="pb-eyebrow">Modifiers · apply to next key</p>
+            <div class="pb-keys"><button class="pb-key" type="button" aria-pressed="true">Ctrl</button><button class="pb-key" type="button" aria-pressed="false">Alt</button><button class="pb-key" type="button" aria-pressed="false">Shift</button><button class="pb-key" type="button" aria-pressed="false">Win</button></div>
+          </div>
+          <div class="pb-ctrl-section">
+            <p class="pb-eyebrow">Keys</p>
+            <div class="pb-keys">
+              <button class="pb-key" type="button">Esc</button><button class="pb-key" type="button">Tab</button><button class="pb-key" type="button">Bksp</button><button class="pb-key" type="button">Del</button>
+              <button class="pb-key" type="button">Home</button><button class="pb-key" type="button" aria-label="Up"><svg data-icon="up"></svg></button><button class="pb-key" type="button">End</button><button class="pb-key" type="button">PgUp</button>
+              <button class="pb-key" type="button" aria-label="Left"><svg data-icon="left"></svg></button><button class="pb-key" type="button" aria-label="Down"><svg data-icon="down"></svg></button><button class="pb-key" type="button" aria-label="Right"><svg data-icon="right"></svg></button><button class="pb-key" type="button">PgDn</button>
+              <button class="pb-key pb-key--wider" type="button">Space</button><button class="pb-key" type="button">Enter</button>
+            </div>
+          </div>
+          <div class="pb-ctrl-section">
+            <p class="pb-eyebrow">Shortcuts</p>
+            <div class="pb-shortcuts">
+              <button class="pb-shortcut" type="button"><span class="pb-shortcut__n">Copy</span><span class="pb-shortcut__k">Ctrl + C</span></button>
+              <button class="pb-shortcut" type="button"><span class="pb-shortcut__n">Paste</span><span class="pb-shortcut__k">Ctrl + V</span></button>
+              <button class="pb-shortcut" type="button"><span class="pb-shortcut__n">Switch app</span><span class="pb-shortcut__k">Alt + Tab</span></button>
+              <button class="pb-shortcut" type="button"><span class="pb-shortcut__n">Show desktop</span><span class="pb-shortcut__k">Win + D</span></button>
+              <button class="pb-shortcut" type="button"><span class="pb-shortcut__n">Lock PC</span><span class="pb-shortcut__k">Win + L</span></button>
+              <button class="pb-shortcut pb-shortcut--danger" type="button" id="close-win"><span class="pb-shortcut__n">Close window</span><span class="pb-shortcut__k">Alt + F4</span></button>
+            </div>
+          </div>
+          <div class="pb-ctrl-section">
+            <p class="pb-eyebrow">Media</p>
+            <div class="pb-keys">
+              <button class="pb-key" type="button" aria-label="Volume down"><svg data-icon="voldown"></svg></button><button class="pb-key" type="button" aria-label="Mute"><svg data-icon="mute"></svg></button><button class="pb-key" type="button" aria-label="Volume up"><svg data-icon="volup"></svg></button><button class="pb-key" type="button" aria-label="Play or pause"><svg data-icon="playpause"></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Components ================= -->
+    <section class="pb-view" data-view="components" hidden>
+      <div class="pb-view__head">
+        <h1 class="pb-view__title">Components</h1>
+        <p class="pb-view__sub">Everything else in the kit</p>
+      </div>
+      <h2 class="pb-section-title">Buttons</h2>
+      <div class="pb-card pb-card--pad pb-cluster" style="--pb-gap: var(--pb-s4)">
+        <button class="pb-btn" type="button">Default</button>
+        <button class="pb-btn pb-btn--primary" type="button">Primary</button>
+        <button class="pb-btn pb-btn--ghost" type="button">Ghost</button>
+        <button class="pb-btn pb-btn--danger" type="button"><svg data-icon="power"></svg>End task</button>
+        <button class="pb-btn pb-btn--danger-solid" type="button">Delete</button>
+        <button class="pb-btn" type="button" aria-pressed="true">Toggled</button>
+        <button class="pb-btn" type="button" disabled>Disabled</button>
+        <button class="pb-btn pb-btn--sm" type="button">Small</button>
+        <button class="pb-btn pb-btn--icon pb-btn--round" type="button" aria-label="Refresh"><svg data-icon="refresh"></svg></button>
+        <button class="pb-btn pb-btn--primary" type="button" disabled><span class="pb-spinner"></span>Launching…</button>
+      </div>
+      <h2 class="pb-section-title">Tags, status, switch</h2>
+      <div class="pb-card pb-card--pad pb-cluster" style="--pb-gap: var(--pb-s4)">
+        <span class="pb-tag">3 windows</span><span class="pb-tag pb-tag--accent">Primary</span><span class="pb-tag pb-tag--ok">Connected</span><span class="pb-tag pb-tag--warn">Waiting</span><span class="pb-tag pb-tag--bad">Error</span><span class="pb-tag pb-tag--flat">Flat</span>
+        <span class="pb-status pb-status--on"><span class="pb-dot"></span>Online</span>
+        <span class="pb-status pb-status--off"><span class="pb-dot pb-dot--off"></span>Offline</span>
+        <button class="pb-switch" type="button" role="switch" aria-checked="true" aria-label="Demo switch" id="sw"></button>
+      </div>
+      <h2 class="pb-section-title">Choices &amp; key / value</h2>
+      <div class="pb-card pb-card--pad">
+        <div class="pb-grid pb-kv">
+          <div><span class="pb-kv__v">7.4%</span><span class="pb-kv__c">CPU</span></div>
+          <div><span class="pb-kv__v">2.3 GB</span><span class="pb-kv__c">Memory</span></div>
+          <div><span class="pb-kv__v">21544</span><span class="pb-kv__c">PID</span></div>
+          <div><span class="pb-kv__v">2.4 MB/s</span><span class="pb-kv__c">Network ↓</span></div>
+        </div>
+        <div class="pb-choices">
+          <button class="pb-choice" type="button" aria-pressed="false"><span class="pb-choice__n">Left</span><span class="pb-choice__r">1080×1920</span></button>
+          <button class="pb-choice" type="button" aria-pressed="true"><span class="pb-choice__n">Center</span><span class="pb-choice__r">Current</span></button>
+          <button class="pb-choice" type="button" aria-pressed="false"><span class="pb-choice__n">TV</span><span class="pb-choice__r">3840×2160</span></button>
+        </div>
+      </div>
+      <h2 class="pb-section-title">Alerts &amp; feedback</h2>
+      <div class="pb-alert pb-alert--bad"><svg data-icon="alert"></svg>Lost connection to the agent, retrying…</div>
+      <div class="pb-alert pb-alert--info"><svg data-icon="info"></svg>A phone is asking to connect.</div>
+      <div class="pb-confirm"><p><b>End Google Chrome?</b> Any unsaved work in it will be lost.</p><div class="pb-confirm__actions"><button class="pb-btn" type="button">Keep running</button><button class="pb-btn pb-btn--danger-solid" type="button">End task</button></div></div>
+      <div class="pb-cluster pb-mt-4"><button class="pb-btn" type="button" data-open="sheet">Open sheet</button><button class="pb-btn" type="button" id="toast-btn">Show toast</button></div>
+      <h2 class="pb-section-title">Empty state</h2>
+      <div class="pb-card pb-empty"><p>Nothing in apps matches “xyz”. Try another name or show all processes.</p><div class="pb-cluster pb-center"><button class="pb-btn" type="button">Clear search</button><button class="pb-btn pb-btn--ghost" type="button">Show all</button></div></div>
+    </section>
+  </main>
+</div>
+
+<dialog class="pb-sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="pb-sheet__body">
+    <div class="pb-grabber" aria-hidden="true"></div>
+    <div class="pb-sheet__head">
+      <span class="pb-appicon pb-appicon--lg" style="--h:210">Ch</span>
+      <div class="pb-fill"><h2 class="pb-sheet__title" id="sheet-title">Google Chrome</h2><p class="pb-sheet__sub pb-mono pb-truncate">chrome.exe</p></div>
+      <button class="pb-close" type="button" aria-label="Close" data-close><svg data-icon="x"></svg></button>
+    </div>
+    <div class="pb-grid pb-kv">
+      <div><span class="pb-kv__v">7.4%</span><span class="pb-kv__c">CPU</span></div>
+      <div><span class="pb-kv__v">2.3 GB</span><span class="pb-kv__c">Memory</span></div>
+      <div><span class="pb-kv__v">21544</span><span class="pb-kv__c">PID</span></div>
+      <div><span class="pb-kv__v">2.4 MB/s</span><span class="pb-kv__c">Network ↓</span></div>
+    </div>
+    <div class="pb-sheet__section"><p class="pb-eyebrow">Window</p><p class="pb-quote">YouTube — Google Chrome</p></div>
+    <div class="pb-sheet__section"><p class="pb-eyebrow">Move to screen</p>
+      <div class="pb-choices">
+        <button class="pb-choice" type="button" aria-pressed="false"><span class="pb-choice__n">Left</span><span class="pb-choice__r">1080×1920</span></button>
+        <button class="pb-choice" type="button" aria-pressed="true"><span class="pb-choice__n">Center</span><span class="pb-choice__r">Current</span></button>
+        <button class="pb-choice" type="button" aria-pressed="false"><span class="pb-choice__n">TV</span><span class="pb-choice__r">3840×2160</span></button>
+      </div>
+    </div>
+    <div class="pb-sheet__actions">
+      <button class="pb-btn pb-btn--primary pb-btn--block" type="button"><svg data-icon="focus"></svg>Bring to front on Center</button>
+      <button class="pb-btn pb-btn--danger pb-btn--block" type="button"><svg data-icon="power"></svg>End task</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="pb-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* Demo wiring only. Real apps use the TS API (iconSvg, attachTrackpad…) or the React components. */
+(() => {
+  // Subset of pebble/src/icons.ts
+  const ICONS = {
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    play: '<path d="M6 4l13 8-13 8V4z"/>',
+    mouse: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
+    move: '<path d="M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>',
+    focus: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    power: '<path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/>',
+    up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    down: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+    left: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+    right: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+    chev: '<path d="M9 18l6-6-6-6"/>',
+    chevup: '<path d="M18 15l-6-6-6 6"/>',
+    chevdown: '<path d="M6 9l6 6 6-6"/>',
+    router: '<rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 18h.01M10 18h.01M15 10v4M17.84 7.17a4 4 0 0 0-5.66 0M20.66 4.34a8 8 0 0 0-11.31 0"/>',
+    server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+    printer: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    voldown: '<path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07"/>',
+    volup: '<path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    mute: '<path d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/>',
+    playpause: '<path d="M4 5l8 7-8 7V5zM16 5v14M20 5v14"/>',
+    alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+  };
+  const hydrate = (root) => root.querySelectorAll('svg[data-icon]').forEach((el) => {
+    for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) el.setAttribute(k, v);
+    el.classList.add('pb-icon');
+    el.innerHTML = ICONS[el.dataset.icon] || '';
+    el.removeAttribute('data-icon');
+  });
+  hydrate(document);
+  const $ = (s) => document.querySelector(s);
+
+  // navigation
+  document.querySelectorAll('.pb-nav__btn').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.pb-view').forEach((v) => { v.hidden = v.dataset.view !== b.dataset.view; });
+    document.querySelectorAll('.pb-nav__btn').forEach((x) => x.toggleAttribute('aria-current', x === b));
+    document.querySelectorAll('.pb-nav__btn[aria-current]').forEach((x) => x.setAttribute('aria-current', 'page'));
+    $('.pb-main').scrollTop = 0;
+  }));
+
+  // theme
+  $('#theme').addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const svg = $('#theme svg');
+    svg.innerHTML = ICONS[dark ? 'sun' : 'moon'];
+  });
+
+  // sheet
+  const sheet = $('#sheet');
+  document.querySelectorAll('[data-open="sheet"]').forEach((b) => b.addEventListener('click', () => sheet.showModal()));
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('[data-close]')) sheet.close(); });
+  sheet.querySelectorAll('.pb-choice').forEach((c) => c.addEventListener('click', () => sheet.querySelectorAll('.pb-choice').forEach((x) => x.setAttribute('aria-pressed', String(x === c)))));
+
+  // toast
+  let t1, t2;
+  const toast = (msg) => {
+    const el = $('#toast');
+    clearTimeout(t1); clearTimeout(t2);
+    el.innerHTML = `<svg data-icon="check"></svg><span>${msg}</span>`; hydrate(el);
+    el.hidden = false; el.classList.remove('is-hide', 'is-show'); void el.offsetWidth; el.classList.add('is-show');
+    t1 = setTimeout(() => { el.classList.replace('is-show', 'is-hide'); t2 = setTimeout(() => { el.hidden = true; }, 180); }, 2600);
+  };
+  $('#toast-btn').addEventListener('click', () => toast('Moved Google Chrome to TV'));
+
+  // toggles
+  document.querySelectorAll('.pb-key[aria-pressed]').forEach((k) => k.addEventListener('click', () => k.setAttribute('aria-pressed', String(k.getAttribute('aria-pressed') !== 'true'))));
+  $('#hold').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); e.currentTarget.textContent = on ? 'Release' : 'Hold'; $('#pad').classList.toggle('is-holding', on); });
+  $('#sw').addEventListener('click', (e) => e.currentTarget.setAttribute('aria-checked', String(e.currentTarget.getAttribute('aria-checked') !== 'true')));
+  document.querySelectorAll('input[name="cmode"]').forEach((r) => r.addEventListener('change', () => { const kb = r.value === 'keyboard' && r.checked; $('#panel-mouse').classList.toggle('is-off', kb); $('#panel-kb').classList.toggle('is-off', !kb); }));
+  const closeWin = $('#close-win'); let armT;
+  closeWin.addEventListener('click', () => {
+    const n = closeWin.querySelector('.pb-shortcut__n');
+    if (!closeWin.classList.contains('is-armed')) { closeWin.classList.add('is-armed'); n.textContent = 'Tap again to close'; armT = setTimeout(() => { closeWin.classList.remove('is-armed'); n.textContent = 'Close window'; }, 3000); return; }
+    clearTimeout(armT); closeWin.classList.remove('is-armed'); n.textContent = 'Close window'; $('#ctrl-last').textContent = 'Pressed Alt + F4';
+  });
+
+  // range fill (same as setRangeFill in pebble/src/range.ts)
+  const speed = $('#speed');
+  const fill = () => { speed.style.setProperty('--pb-fill', `${((speed.value - speed.min) / (speed.max - speed.min)) * 100}%`); $('#speed-val').textContent = speed.value; };
+  speed.addEventListener('input', fill); fill();
+
+  // trackpad touch feedback
+  const pad = $('#pad');
+  pad.addEventListener('pointerdown', () => pad.classList.add('is-touching'));
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => pad.addEventListener(t, () => pad.classList.remove('is-touching')));
+})();
+</script>
+</body>
+</html>

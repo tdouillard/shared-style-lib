@@ -1,7 +1,7 @@
 {
   "name": "shared-style-lib",
-  "version": "0.1.0",
-  "description": "Shared style libraries. Currently ships Gouache, a painterly neumorphic design system (CSS tokens + components, framework-agnostic, with optional React bindings).",
+  "version": "0.2.0",
+  "description": "Shared style libraries: Gouache (painterly neumorphic) and Pebble (soft neumorphic app UI for dashboards and remote controls). CSS tokens + components, framework-agnostic, with optional React bindings.",
   "type": "module",
   "license": "UNLICENSED",
   "repository": {
@@ -12,7 +12,8 @@
     "*.css"
   ],
   "files": [
-    "gouache"
+    "gouache",
+    "pebble"
   ],
   "exports": {
     "./gouache": "./gouache/src/index.ts",
@@ -20,10 +21,16 @@
     "./gouache/styles.css": "./gouache/src/css/index.css",
     "./gouache/tokens.css": "./gouache/src/css/tokens.css",
     "./gouache/src/*": "./gouache/src/*",
+    "./pebble": "./pebble/src/index.ts",
+    "./pebble/react": "./pebble/src/react/index.ts",
+    "./pebble/styles.css": "./pebble/src/css/index.css",
+    "./pebble/tokens.css": "./pebble/src/css/tokens.css",
+    "./pebble/src/*": "./pebble/src/*",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "test": "tsx --test pebble/test/*.test.tsx"
   },
   "peerDependencies": {
     "react": ">=18"
@@ -34,8 +41,12 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

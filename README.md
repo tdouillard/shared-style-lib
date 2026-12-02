@@ -8,8 +8,17 @@ Versioned, shared front-end style libraries. Any JS/TS project can depend on thi
 | `shared-style-lib/gouache/react` | Optional React bindings |
 | `shared-style-lib/gouache/styles.css` | All Gouache CSS |
 | `shared-style-lib/gouache/tokens.css` | Design tokens only |
+| `shared-style-lib/pebble` | Pebble API (theme, icons, monitor-layout geometry, trackpad gestures, chart points) |
+| `shared-style-lib/pebble/react` | Pebble React bindings (app shell, sheet, toast, rows, trackpad…) |
+| `shared-style-lib/pebble/styles.css` | All Pebble CSS |
+| `shared-style-lib/pebble/tokens.css` | Pebble design tokens only |
 
-See [gouache/README.md](gouache/README.md) for the design system itself.
+Two design systems:
+
+- **Gouache** – painterly neumorphism over a painted backdrop. See [gouache/README.md](gouache/README.md).
+- **Pebble** – soft, flat-backdrop neumorphism for app-style dashboards and remote controls (bottom tab bar on phones, side menu on desktop, sheets, trackpad). See [pebble/README.md](pebble/README.md).
+
+They use different prefixes (`g-` / `pb-`), so both can be installed; use one per page.
 
 ## Install
 
@@ -62,6 +71,7 @@ Consumers upgrade by changing the tag in their dependency.
 ```bash
 pnpm install
 pnpm typecheck
+pnpm test
 ```
 
-Open `gouache/demo/index.html` in a browser to see every component.
+Open `gouache/demo/index.html` or `pebble/demo/index.html` in a browser to see every component.
