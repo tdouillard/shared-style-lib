@@ -7,7 +7,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { nextEnabled, typeAheadIndex } from "../src/dropdown.js";
 
-const css = (name: string) => readFileSync(new URL(`../src/css/${name}`, import.meta.url), "utf8");
+/* Code only: the comments mention file names and show example markup and imports. */
+const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "");
+const css = (name: string) => code(readFileSync(new URL(`../src/css/${name}`, import.meta.url), "utf8"));
+const script = (name: string) => code(readFileSync(new URL(`../src/${name}`, import.meta.url), "utf8"));
 
 test("nextEnabled skips disabled options and stays put at the ends", () => {
   const disabled = [false, true, false, true];
@@ -31,7 +34,7 @@ test("typeAheadIndex finds the next enabled label starting with the letter, wrap
 });
 
 test("dropdown.js has no import: a site without a bundler can load the copied file as it is", () => {
-  const source = readFileSync(new URL("../src/dropdown.js", import.meta.url), "utf8");
+  const source = script("dropdown.js");
   assert.doesNotMatch(source, /^\s*import\s/m);
   assert.doesNotMatch(source, /\bstyle\s*=|setAttribute\(\s*['"]style['"]/, "no inline style attributes (strict CSP)");
 });
@@ -41,6 +44,7 @@ test("styles.css includes the dropdown and the menu, and they use only Pebble to
   assert.match(index, /@import "\.\/dropdown\.css"/);
   assert.match(index, /@import "\.\/menu\.css"/);
   assert.match(css("dropdown.css"), /\.pb-dropdown--block \{[^}]*width: 100%/);
+  assert.doesNotMatch(css("dropdown.css"), /pb-dropdown__btn/, "the button is .pb-dropdown itself: nothing is wrapped");
   for (const file of ["dropdown.css", "menu.css"]) {
     const source = css(file);
     const classes = [...source.matchAll(/\.([a-z][\w-]*)/g)].map((m) => m[1]).filter((c) => !/^\d/.test(c));
@@ -48,6 +52,12 @@ test("styles.css includes the dropdown and the menu, and they use only Pebble to
     const vars = [...source.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
     assert.deepEqual(vars.filter((v) => !v.startsWith("--pb-")), [], `${file}: non-Pebble variable`);
   }
+});
+
+test("the dropdown never moves or wraps the select (frameworks own those nodes)", () => {
+  const source = script("dropdown.js");
+  assert.doesNotMatch(source, /\.append\(select\)|wrap\.append|before\(wrap\)/);
+  assert.match(source, /select\.after\(button\)/);
 });
 
 test("the menu column cannot grow past the panel, and the segmented control can shrink", () => {

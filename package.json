@@ -1,6 +1,6 @@
 {
   "name": "shared-style-lib",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Shared style libraries: Gouache (painterly neumorphic) and Pebble (soft neumorphic app UI for dashboards and remote controls). CSS tokens + components, framework-agnostic, with optional React bindings.",
   "type": "module",
   "license": "UNLICENSED",
@@ -30,7 +30,7 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "tsx --test pebble/test/*.test.tsx"
+    "test": "tsx --test pebble/test/*.test.ts pebble/test/*.test.tsx"
   },
   "peerDependencies": {
     "react": ">=18"

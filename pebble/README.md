@@ -79,7 +79,7 @@ Helpers: `.pb-raised`, `.pb-raised-sm`, `.pb-inset`. `--pb-depth` scales every s
 | Keyboard | `pb-keys` > `pb-key` (`--wide`, `--wider`), `pb-shortcuts` > `pb-shortcut` (`__n`, `__k`, `--danger`, `.is-armed`) |
 | Choices | `pb-choices` > `pb-choice` (`__n`, `__r`) |
 | Forms | `pb-label`, `pb-input`, `pb-select`, `pb-textarea`, `pb-search`, `pb-input-row`, `pb-seg` (radios or buttons), `pb-check`, `pb-switch`, `pb-range` (+ `pb-range-row`), `pb-controls`, `pb-ctl-row` |
-| Dropdown | `pb-dropdown` (`--raised`, `__btn`, `__label`, `__chevron`, `__list` `--up`, `__opt`), `pb-select--native` — see [Dropdown](#dropdown-replacing-the-native-select-list) |
+| Dropdown | `pb-dropdown` (the button; `--raised`, `--block`, `__label`, `__chevron`), `pb-dropdown__list` (`--up`, `--raised`), `pb-dropdown__opt`, `pb-select--native` — see [Dropdown](#dropdown-replacing-the-native-select-list) |
 | Menu | `pb-menu-wrap`, `pb-menu` (`--start`, `__who`, `__who-label`, `__who-value`, `__group`, `__label`, `__section`) — see [Popover menu](#popover-menu) |
 | Screens | `pb-layout` > `pb-mon` (`.is-primary .is-target .is-current .is-off .has-pointer`), `pb-layout__note`, `pb-cursor-dot`, `pb-screens`, `pb-movebar` (`__title`), `pb-flash` |
 | Charts | `pb-chart` (`__grid`, `__line`, `__line.is-alt`, `__area`), `pb-chart-head`, `pb-legend` |
@@ -92,7 +92,7 @@ The layout primitives live in the `pb-layout` cascade layer, so any of your un-l
 
 ## Dropdown (replacing the native select list)
 
-The list of a native `<select>` is drawn by the browser: square, unthemed, impossible to style. `initDropdowns()` keeps each `<select class="pb-select">` in the page (hidden; it still holds the value and fires `change`, so forms, frameworks and tests keep working) and draws a rounded button and a rounded listbox over it. Selects added later are enhanced too, and a value set from code (`select.value = …`, a framework re-render) updates the button.
+The list of a native `<select>` is drawn by the browser: square, unthemed, impossible to style. `initDropdowns()` leaves each `<select class="pb-select">` exactly where it is (hidden; it still holds the value and fires `change`, so forms, frameworks and tests keep working), puts a rounded button right after it and draws a rounded listbox when it opens. Nothing is moved or wrapped, so frameworks that own the DOM (React, Vue, Alpine) can add, move and remove the select: the button follows. Selects added later are enhanced too, and a value set from code (`select.value = …`, `option.selected = …`, a framework re-render) updates the button.
 
 ```html
 <label for="role" class="pb-label">Role</label>
