@@ -9,3 +9,5 @@ export { attachTrackpad, attachScrollStrip } from "./trackpad.ts";
 export type { TrackpadHandlers, TrackpadOptions, MouseButton } from "./trackpad.ts";
 export { setRangeFill, bindRanges } from "./range.ts";
 export { linePoints } from "./chart.ts";
+export { initDropdowns, enhanceDropdown, refreshDropdowns } from "./dropdown.js";
+export type { DropdownOptions, InitDropdownsOptions } from "./dropdown.d.ts";

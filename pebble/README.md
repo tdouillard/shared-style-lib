@@ -79,6 +79,8 @@ Helpers: `.pb-raised`, `.pb-raised-sm`, `.pb-inset`. `--pb-depth` scales every s
 | Keyboard | `pb-keys` > `pb-key` (`--wide`, `--wider`), `pb-shortcuts` > `pb-shortcut` (`__n`, `__k`, `--danger`, `.is-armed`) |
 | Choices | `pb-choices` > `pb-choice` (`__n`, `__r`) |
 | Forms | `pb-label`, `pb-input`, `pb-select`, `pb-textarea`, `pb-search`, `pb-input-row`, `pb-seg` (radios or buttons), `pb-check`, `pb-switch`, `pb-range` (+ `pb-range-row`), `pb-controls`, `pb-ctl-row` |
+| Dropdown | `pb-dropdown` (`--raised`, `__btn`, `__label`, `__chevron`, `__list` `--up`, `__opt`), `pb-select--native` — see [Dropdown](#dropdown-replacing-the-native-select-list) |
+| Menu | `pb-menu-wrap`, `pb-menu` (`--start`, `__who`, `__who-label`, `__who-value`, `__group`, `__label`, `__section`) — see [Popover menu](#popover-menu) |
 | Screens | `pb-layout` > `pb-mon` (`.is-primary .is-target .is-current .is-off .has-pointer`), `pb-layout__note`, `pb-cursor-dot`, `pb-screens`, `pb-movebar` (`__title`), `pb-flash` |
 | Charts | `pb-chart` (`__grid`, `__line`, `__line.is-alt`, `__area`), `pb-chart-head`, `pb-legend` |
 | Control | `pb-ctrl-status` (`__pos`, `__last`), `pb-live`, `pb-ctrl-seg`, `pb-ctrl-grid` > `pb-ctrl-panel` (`.is-off` hides on phones), `pb-ctrl-section`, `pb-pad-wrap`, `pb-pad` (`.is-touching .is-holding`, `__hint`), `pb-touch-dot`, `pb-scroller` (`__label`), `pb-mbtns` |
@@ -87,6 +89,36 @@ Helpers: `.pb-raised`, `.pb-raised-sm`, `.pb-inset`. `--pb-depth` scales every s
 | Layout | `pb-stack`, `pb-row`, `pb-row-top`, `pb-cluster`, `pb-between`, `pb-center`, `pb-fill`, `pb-fixed`, `pb-grid` (`--pb-cols`, `--pb-gap`), `pb-field`, `pb-truncate`, `pb-clamp-2`, `pb-nowrap`, `pb-scroll`, `pb-rail`, `pb-touch`, `pb-mt-2…5`, `pb-mb-4` |
 
 The layout primitives live in the `pb-layout` cascade layer, so any of your un-layered rules beat them. `[hidden]` and a closed `<dialog>` always hide.
+
+## Dropdown (replacing the native select list)
+
+The list of a native `<select>` is drawn by the browser: square, unthemed, impossible to style. `initDropdowns()` keeps each `<select class="pb-select">` in the page (hidden; it still holds the value and fires `change`, so forms, frameworks and tests keep working) and draws a rounded button and a rounded listbox over it. Selects added later are enhanced too, and a value set from code (`select.value = …`, a framework re-render) updates the button.
+
+```html
+<label for="role" class="pb-label">Role</label>
+<select id="role" class="pb-select"><option value="member">Member</option><option value="admin">Admin</option></select>
+```
+
+```ts
+// with a bundler
+import { initDropdowns } from "shared-style-lib/pebble";
+initDropdowns();                              // sunken, like pb-select
+initDropdowns({ selector: "select.cell", variant: "raised" });   // another selector, raised button (toolbars, tables)
+```
+
+```html
+<!-- without a bundler: copy pebble/src/dropdown.js next to your CSS, it has no imports -->
+<script type="module">import { initDropdowns } from "./vendor/pebble/dropdown.js"; initDropdowns();</script>
+```
+
+- Keyboard: Arrow keys, Home / End, Enter or Space to choose, Escape to close, a letter to jump. `aria-haspopup="listbox"`, `aria-activedescendant`, `role="option"`.
+- The list is `position: fixed` and attached to `<body>` (or the enclosing `<dialog>`), so tables and scroll containers never clip it. It opens upwards when there is no room below and closes on outside press, scroll and resize.
+- No inline `style` attributes are written (positions use the CSSOM), so a strict Content-Security-Policy works.
+- `refreshDropdowns(root)` re-reads the labels after you change options from code in a way the page cannot see.
+
+## Popover menu
+
+`pb-menu` is the panel of an account or "more" menu. Its single column is `minmax(0, 1fr)`, so a wide control (a `pb-seg`, a long button label) shrinks or wraps instead of spilling past the padding; buttons in it fill the width and wrap; the panel scrolls on a short screen. Opening, closing and focus are yours (toggle `hidden` and `aria-expanded`). Markup: see the header of `pebble/src/css/menu.css`.
 
 ## Framework-agnostic API (`shared-style-lib/pebble`)
 
@@ -98,6 +130,7 @@ The layout primitives live in the `pb-layout` cascade layer, so any of your un-l
 | `attachTrackpad(el, handlers, opts)`, `attachScrollStrip(el, onScroll)` | Touch gestures: move, tap / double-tap, two-finger right-click, two-finger scroll, wheel. |
 | `setRangeFill`, `bindRanges` | Filled track for `.pb-range`. |
 | `linePoints(values, opts)` | SVG polyline points for `.pb-chart`. |
+| `initDropdowns(opts)`, `enhanceDropdown(select, opts)`, `refreshDropdowns(root)` | Rounded dropdown over native selects (see above). Also loadable on its own as `pebble/src/dropdown.js`. |
 
 ## React bindings (`shared-style-lib/pebble/react`)
 
