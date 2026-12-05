@@ -112,7 +112,7 @@ initDropdowns({ selector: "select.cell", variant: "raised" });   // another sele
 ```
 
 - Keyboard: Arrow keys, Home / End, Enter or Space to choose, Escape to close, a letter to jump. `aria-haspopup="listbox"`, `aria-activedescendant`, `role="option"`.
-- The list is `position: fixed` and attached to `<body>` (or the enclosing `<dialog>`), so tables and scroll containers never clip it. It opens upwards when there is no room below and closes on outside press, scroll and resize.
+- The list is `position: fixed` and attached to `<body>` (or the enclosing `<dialog>`), so tables and scroll containers never clip it. It opens upwards when there is no room below, follows its button when the page or a dialog scrolls, and closes on an outside press, on resize, or when the button scrolls out of view.
 - No inline `style` attributes are written (positions use the CSSOM), so a strict Content-Security-Policy works.
 - `refreshDropdowns(root)` re-reads the labels after you change options from code in a way the page cannot see.
 

@@ -40,6 +40,7 @@ test("styles.css includes the dropdown and the menu, and they use only Pebble to
   const index = css("index.css");
   assert.match(index, /@import "\.\/dropdown\.css"/);
   assert.match(index, /@import "\.\/menu\.css"/);
+  assert.match(css("dropdown.css"), /\.pb-dropdown--block \{[^}]*width: 100%/);
   for (const file of ["dropdown.css", "menu.css"]) {
     const source = css(file);
     const classes = [...source.matchAll(/\.([a-z][\w-]*)/g)].map((m) => m[1]).filter((c) => !/^\d/.test(c));
