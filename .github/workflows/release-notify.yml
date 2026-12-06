@@ -1,0 +1,19 @@
+name: release notify
+
+# On a version tag (v*), tells the consumer app repos that a new shared-style-lib
+# release exists. They then update the dependency, vendor it, and open a PR
+# (see shared-deps.yml in each consumer repo). Needs the SHARED_DEPS_TOKEN secret.
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  notify:
+    uses: tdouillard/hub/.github/workflows/shared-deps-notify.yml@main
+    with:
+      package: shared-style-lib
+      tag: ${{ github.ref_name }}
+    secrets:
+      token: ${{ secrets.SHARED_DEPS_TOKEN }}
