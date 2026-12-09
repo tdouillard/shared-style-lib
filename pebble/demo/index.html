@@ -319,6 +319,36 @@
       <div class="pb-alert pb-alert--info"><svg data-icon="info"></svg>A phone is asking to connect.</div>
       <div class="pb-confirm"><p><b>End Google Chrome?</b> Any unsaved work in it will be lost.</p><div class="pb-confirm__actions"><button class="pb-btn" type="button">Keep running</button><button class="pb-btn pb-btn--danger-solid" type="button">End task</button></div></div>
       <div class="pb-cluster pb-mt-4"><button class="pb-btn" type="button" data-open="sheet">Open sheet</button><button class="pb-btn" type="button" id="toast-btn">Show toast</button></div>
+      <h2 class="pb-section-title">App bar &amp; settings page</h2>
+      <div class="pb-card">
+        <header class="pb-appbar">
+          <div class="pb-appbar__inner">
+            <a class="pb-appbar__brand" href="#"><span class="pb-appbar__icon">🧭</span><span class="pb-appbar__name">Expense split</span></a>
+            <div class="pb-appbar__actions"><button class="pb-btn pb-btn--sm" type="button">Add</button></div>
+          </div>
+        </header>
+        <div class="pb-settings">
+          <div class="pb-settings__head"><h1 class="pb-settings__title">Settings</h1><p class="pb-settings__subtitle">Your preferences for this app.</p></div>
+          <nav class="pb-settings__nav" aria-label="Settings sections">
+            <button class="pb-settings__tab" type="button" aria-current="true">🔔 Notifications</button>
+            <button class="pb-settings__tab pb-settings__tab--danger" type="button">⚠️ Danger zone</button>
+          </nav>
+          <div class="pb-settings__panels">
+            <section class="pb-settings__section">
+              <h2 class="pb-settings__section-title">Notifications</h2>
+              <p class="pb-settings__section-hint">Shared by all your apps.</p>
+              <div class="pb-setting">
+                <div><span class="pb-setting__label">Sounds</span><span class="pb-setting__hint">Play a short tone.</span></div>
+                <div class="pb-setting__control"><label class="pb-switch"><input type="checkbox" role="switch" checked><span class="pb-switch__track"></span></label></div>
+              </div>
+              <div class="pb-setting">
+                <div><span class="pb-setting__label">Accent colour</span></div>
+                <div class="pb-setting__control"><input class="pb-input" type="text" value="#3366ff" aria-label="Accent colour"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
       <h2 class="pb-section-title">Empty state</h2>
       <div class="pb-card pb-empty"><p>Nothing in apps matches “xyz”. Try another name or show all processes.</p><div class="pb-cluster pb-center"><button class="pb-btn" type="button">Clear search</button><button class="pb-btn pb-btn--ghost" type="button">Show all</button></div></div>
     </section>
