@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   notify:
-    uses: tdouillard/hub/.github/workflows/shared-deps-notify.yml@main
+    uses: tdouillard/hub/.github/workflows/shared-deps-notify.yml@dev
     with:
       package: shared-style-lib
       tag: ${{ github.ref_name }}
